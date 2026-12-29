@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ heading|default:"全部文章" }} · 荔园手记</title>
+  <link rel="stylesheet" href="{% static 'blogs/style.css' %}">
+</head>
+<body>
+<header><nav>
+  <a class="brand" href="{% url 'home' %}"><i></i> 荔园手记</a>
+  {% if user.is_authenticated %}
+    <span>@{{ user.username }}</span>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="plain">退出</button></form>
+    <a class="btn" href="{% url 'new' %}">＋ 写文章</a>
+  {% else %}
+    <a href="{% url 'login' %}">登录</a>
+    <a class="btn" href="{% url 'signup' %}">注册</a>
+  {% endif %}
+</nav></header>
+<main>
+  {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <small>LIYUAN &nbsp; / &nbsp; FIELD NOTES</small>
+  <h1>校园随笔</h1>
+  <span>共 {{ posts|length }} 篇 · 按发布时间从早到晚排列</span>
+</section>
+{% for post in posts %}
+<article id="post-{{ post.pk }}">
+  <div class="meta">
+    <b>@{{ post.owner.username }}</b>
+    <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y.m.d · H:i:s" }}</time>
+    {% if post.owner_id == user.pk %}<a href="{% url 'edit' post.pk %}">编辑</a>{% endif %}
+  </div>
+  <h2>{{ post.title }}</h2>
+  <div class="text">{{ post.text }}</div>
+</article>
+{% empty %}
+<article>还没有文章。<a href="{% url 'new' %}">写下第一篇手记 →</a></article>
+{% endfor %}
+{% endblock %}

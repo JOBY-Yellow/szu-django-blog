@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="editor">
+  <small>LIYUAN &nbsp; / &nbsp; FIELD NOTES</small>
+  <h1>{{ heading }}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button>{{ action|default:heading }}</button>
+    <a href="{% url 'home' %}">返回首页</a>
+  </form>
+</article>
+{% endblock %}
