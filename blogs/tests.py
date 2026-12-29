@@ -109,3 +109,12 @@ class BlogTests(TestCase):
         self.assertEqual(LogEntry.objects.filter(action_flag=1).count(), 2)
         change = reverse("admin:blogs_blogpost_change", args=[self.post.pk])
         self.assertEqual(self.client.post(change, self.data).status_code, 403)
+
+    def test_demo_repeat(self):
+        from django.core.management import call_command
+
+        BlogPost.objects.all().delete()
+        call_command("seed_demo")
+        call_command("seed_demo")
+        self.assertEqual(BlogPost.objects.count(), 2)
+        self.assertFalse(BlogPost.objects.filter(owner__is_active=True).exists())
